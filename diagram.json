@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "author": "sandip kundu",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": -258.6, "left": -442.2, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -591.77, "left": -185.6, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -556.5, "left": -495, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -596.5, "left": -1296.2, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot2", "top": -558.1, "left": 172.6, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -583.2,
+      "left": -343.8,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": -995.7, "left": -1490.6, "attrs": {} },
+    { "type": "wokwi-gas-sensor", "id": "gas2", "top": -506.1, "left": -789.8, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -598.8,
+      "left": -610.6,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -543.25,
+      "left": -652.8,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -418.45,
+      "left": 38.4,
+      "attrs": { "value": "1000" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot3", "top": -596.5, "left": -1353.8, "attrs": {} }
+  ],
+  "connections": [
+    [ "dht1:GND", "uno:GND.1", "black", [ "v67.2", "h-153.6" ] ],
+    [ "dht1:VCC", "uno:5V", "red", [ "v489.6", "h0", "v0", "h211.2" ] ],
+    [ "lcd1:RW", "uno:GND.1", "black", [ "v67.2", "h-220.9" ] ],
+    [ "uno:GND.1", "bz1:1", "black", [ "v0" ] ],
+    [ "lcd1:VSS", "uno:GND.1", "black", [ "v9.6", "h0", "v0", "h-172.8", "v48" ] ],
+    [ "lcd1:VDD", "uno:5V", "red", [ "v96", "h-364.7", "v441.6", "h230.4" ] ],
+    [ "lcd1:V0", "pot2:SIG", "green", [ "v96", "h-0.3", "v0", "h336" ] ],
+    [ "pot2:GND", "uno:GND.2", "black", [ "v566.4", "h-451.2" ] ],
+    [ "pot2:VCC", "uno:5V", "red", [ "v595.2", "h-500" ] ],
+    [ "gas2:VCC", "uno:5V", "red", [ "h0", "v632.7", "h297.6" ] ],
+    [ "gas2:GND", "uno:GND.3", "black", [ "h48", "v594.4", "h297.6" ] ],
+    [ "gas2:AOUT", "uno:A0", "blue", [ "h57.6", "v528", "h364.8" ] ],
+    [ "led1:A", "uno:5V", "red", [ "v576", "h297.6" ] ],
+    [ "led1:C", "r1:2", "green", [ "v19.2", "h0.4" ] ],
+    [ "r1:1", "uno:GND.1", "black", [ "v19.2", "h115.2", "v220.8", "h211.2" ] ],
+    [ "lcd1:E", "uno:9", "green", [ "v115.2", "h-172.8", "v9.6" ] ],
+    [ "bz1:2", "uno:6", "magenta", [ "v0", "h9.2" ] ],
+    [ "lcd1:RS", "uno:8", "green", [ "v105.6", "h0.3" ] ],
+    [ "dht1:SDA", "uno:7", "gold", [ "v115.2", "h211.3" ] ],
+    [ "uno:10", "lcd1:D4", "green", [ "v-124.8", "h19.9" ] ],
+    [ "lcd1:D7", "uno:13", "green", [ "v134.4", "h0.3" ] ],
+    [ "uno:12", "lcd1:D6", "green", [ "v-48", "h288.5" ] ],
+    [ "uno:11", "lcd1:D5", "green", [ "v-38.4", "h240.6" ] ],
+    [ "lcd1:A", "r2:1", "red", [ "v0" ] ],
+    [ "r2:2", "uno:5V", "red", [ "v403.2", "h-394.8" ] ],
+    [ "lcd1:K", "uno:GND.3", "black", [ "v470.4", "h-249.6" ] ]
+  ],
+  "dependencies": {}
+}
